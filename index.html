@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>RPG Quest System</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 600px;
+            margin: 50px auto;
+            padding: 20px;
+            background: #1a1a1a;
+            color: #fff;
+        }
+        .player-info {
+            background: #2a2a2a;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+        }
+        button {
+            padding: 10px 20px;
+            margin: 5px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+            transition: 0.3s;
+        }
+        button:hover {
+            transform: scale(1.05);
+        }
+        .attack-btn { background: #ff4444; color: white; }
+        .quest-btn { background: #44aa44; color: white; }
+        .save-btn { background: #4444aa; color: white; }
+        .saves-list {
+            margin-top: 20px;
+            padding: 10px;
+            background: #333;
+            border-radius: 5px;
+        }
+        .save-item {
+            background: #444;
+            padding: 10px;
+            margin: 5px 0;
+            border-radius: 3px;
+            display: flex;
+            justify-content: space-between;
+        }
+        .console {
+            background: black;
+            color: #0f0;
+            padding: 15px;
+            border-radius: 5px;
+            height: 150px;
+            overflow-y: auto;
+            font-family: monospace;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+    <h1>🎮 RPG Quest System</h1>
+    
+    <div class="player-info" id="playerInfo">
+        <h2>Текущий игрок: <span id="currentPlayerName">Player_1</span></h2>
+        <p>Прогресс квеста: <span id="questProgress">0</span>/3</p>
+        <p>Оружие: <span id="weaponName">Рука</span> (урон: <span id="weaponDamage">1-5</span>)</p>
+    </div>
+
+    <div>
+        <button onclick="switchPlayer()" class="quest-btn">🔄 Switch Player</button>
+        <button onclick="equipSword()" class="quest-btn">⚔️ Get Sword</button>
+        <button onclick="equipHand()" class="quest-btn">✊ Equip Hand</button>
+        <button onclick="attack()" class="attack-btn">⚡ Attack!</button>
+    </div>
+
+    <div>
+        <button onclick="saveGame()" class="save-btn">💾 Save Game</button>
+        <button onclick="loadSavesList()" class="save-btn">📁 Show Saves</button>
+    </div>
+
+    <div id="savesContainer" class="saves-list" style="display: none;">
+        <h3>📂 Сохранения игрока</h3>
+        <div id="savesList"></div>
+    </div>
+
+    <div class="console" id="console">
+        > Система инициализирована<br>
+    </div>
+
+    <script src="game.js"></script>
+</body>
+</html>
